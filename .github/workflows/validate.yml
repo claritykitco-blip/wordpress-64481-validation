@@ -1,0 +1,50 @@
+name: WordPress 64481 candidate validation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated:
+    name: Isolated policy, syntax and exact candidate parity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout validation files
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - name: Checkout exact experimental WordPress candidate
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          repository: claritykitco-blip/wordpress-develop
+          ref: 895996492c963a03c9d765edcff27426d6a6fcc5
+          path: wordpress-core
+          persist-credentials: false
+      - name: Set up PHP
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: Verify and test the candidate
+        run: |
+          php --version
+          python3 tests/check_candidate.py wordpress-core
+          php -l wordpress-core/src/wp-includes/rest-api.php
+          php -l wordpress-core/src/wp-includes/rest-api/class-wp-rest-server.php
+          php -l wordpress-core/tests/phpunit/tests/rest-api/fetch-metadata.php
+          sh tests/run-tests.sh
+  wordpress-restapi:
+    name: WordPress REST API PHPUnit suite
+    needs: isolated
+    uses: claritykitco-blip/wordpress-develop/.github/workflows/reusable-phpunit-tests-v3.yml@895996492c963a03c9d765edcff27426d6a6fcc5
+    with:
+      os: ubuntu-24.04
+      repository: claritykitco-blip/wordpress-develop
+      ref: 895996492c963a03c9d765edcff27426d6a6fcc5
+      php: '8.3'
+      db-type: mysql
+      db-version: '8.4'
+      phpunit-test-groups: restapi
+      report: false
