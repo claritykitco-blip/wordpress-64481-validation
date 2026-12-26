@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
           repository: claritykitco-blip/wordpress-develop
-          ref: 895996492c963a03c9d765edcff27426d6a6fcc5
+          ref: 5ef08edd69fa5a743073c01391fd1fe49b0ed997
           path: wordpress-core
           persist-credentials: false
       - name: Set up PHP
@@ -38,11 +38,11 @@ jobs:
   wordpress-restapi:
     name: WordPress REST API PHPUnit suite
     needs: isolated
-    uses: claritykitco-blip/wordpress-develop/.github/workflows/reusable-phpunit-tests-v3.yml@895996492c963a03c9d765edcff27426d6a6fcc5
+    uses: claritykitco-blip/wordpress-develop/.github/workflows/reusable-phpunit-tests-v3.yml@5ef08edd69fa5a743073c01391fd1fe49b0ed997
     with:
       os: ubuntu-24.04
       repository: claritykitco-blip/wordpress-develop
-      ref: 895996492c963a03c9d765edcff27426d6a6fcc5
+      ref: 5ef08edd69fa5a743073c01391fd1fe49b0ed997
       php: '8.3'
       db-type: mysql
       db-version: '8.4'
@@ -57,7 +57,7 @@ jobs:
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
           repository: claritykitco-blip/wordpress-develop
-          ref: 895996492c963a03c9d765edcff27426d6a6fcc5
+          ref: 5ef08edd69fa5a743073c01391fd1fe49b0ed997
           persist-credentials: false
       - name: Set up PHP
         uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240
